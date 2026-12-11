@@ -1,0 +1,121 @@
+/*=====================================================
+            RESPONSIVE DESIGN (ORBIT REVAMP)
+======================================================*/
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 900px) {
+    .orbit-system {
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+    
+    .welcome-card {
+        padding: 40px 30px;
+        max-width: 420px;
+    }
+    
+    .welcome-card h1 {
+        font-size: 34px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+    .orbit-system {
+        transform: translate(-50%, -50%) scale(0.55);
+    }
+    
+    .welcome-card {
+        padding: 30px 20px;
+        max-width: 330px;
+    }
+    
+    .welcome-card h1 {
+        font-size: 28px;
+    }
+    
+    #typing {
+        font-size: 18px;
+    }
+    
+    .hud-panel {
+        padding: 10px 15px;
+    }
+    
+    .hud-title h1 {
+        font-size: 16px;
+    }
+    
+    .hud-stars .hud-star-info p {
+        font-size: 16px;
+    }
+    
+    .hud-stars .star-indicator-circle {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .hud-audio {
+        max-width: 250px;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+    
+    .volume-slider {
+        width: 50px;
+    }
+    
+    .glass-card {
+        padding: 25px 20px;
+    }
+    
+    .glass-card h2 {
+        font-size: 20px;
+    }
+    
+    .polaroid-deck {
+        width: 260px;
+        height: 310px;
+    }
+    
+    .polaroid-card img {
+        height: 200px;
+    }
+    
+    .polaroid-caption {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+    
+    .gallery-container {
+        height: 500px;
+    }
+}
+
+/* Very Small Devices */
+@media (max-width: 380px) {
+    .orbit-system {
+        transform: translate(-50%, -50%) scale(0.45);
+    }
+}
+
+/* Landscape orientation on mobile (short viewports) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .orbit-system {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    
+    .hud-stars {
+        top: 10px;
+        left: 10px;
+    }
+    
+    .hud-title {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .hud-audio {
+        bottom: 10px;
+        right: 10px;
+    }
+}

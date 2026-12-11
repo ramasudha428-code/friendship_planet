@@ -1,0 +1,1215 @@
+/* ============================================================
+   🌟 CREATIVE ENHANCEMENTS — FRIENDSHIP PLANET
+   ============================================================ */
+
+/* ──────────────────────────────────────
+   1. VIBE METER STYLES
+──────────────────────────────────────── */
+
+#vibeMeter {
+    font-family: 'Outfit', sans-serif;
+}
+
+.vibe-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 2px;
+}
+
+.vibe-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.vibe-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #00f7ff, #bf00ff);
+    transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1), background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.vibe-msg {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-top: 4px;
+    min-height: 16px;
+    transition: color 0.4s ease;
+}
+
+
+/* ──────────────────────────────────────
+   2. FRIENDSHIP TIMELINE MODAL
+──────────────────────────────────────── */
+
+.timeline-card {
+    max-width: 520px !important;
+    max-height: 85vh;
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    padding: 30px 30px 20px 30px !important;
+}
+
+.timeline-add-form {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.timeline-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 5px 5px 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.timeline-container::-webkit-scrollbar {
+    width: 4px;
+}
+.timeline-container::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+}
+.timeline-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 247, 255, 0.3);
+    border-radius: 10px;
+}
+
+/* Vertical spine */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(0,247,255,0.4), rgba(191,0,255,0.4), rgba(0,247,255,0.1));
+    border-radius: 2px;
+    z-index: 0;
+}
+
+.timeline-event {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 10px 10px 32px;
+    position: relative;
+    border-radius: 14px;
+    transition: background 0.3s ease;
+    animation: timelineSlide 0.5s ease-out both;
+}
+
+.timeline-event:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+@keyframes timelineSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    z-index: 1;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.timeline-event:hover .timeline-dot {
+    transform: translateY(-50%) scale(1.3);
+}
+
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.timeline-date {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ev-color, #00f7ff);
+    opacity: 0.8;
+}
+
+.timeline-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+}
+
+
+/* ──────────────────────────────────────
+   3. TIMELINE BUTTON IN PLANET HUD
+──────────────────────────────────────── */
+
+#timelineBtn {
+    background: linear-gradient(135deg, #0080ff 0%, #00f7ff 100%) !important;
+    box-shadow: 0 4px 20px rgba(0, 247, 255, 0.4) !important;
+}
+
+#timelineBtn:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 8px 30px rgba(0, 247, 255, 0.6) !important;
+}
+
+
+/* ──────────────────────────────────────
+   4. WELCOME SCREEN GALAXY PORTAL
+──────────────────────────────────────── */
+
+#welcome::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 247, 255, 0.08) 0%,
+        rgba(191, 0, 255, 0.06) 40%,
+        transparent 70%
+    );
+    animation: portalPulse 4s infinite ease-in-out;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#welcome::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 247, 255, 0.08);
+    animation: portalPulse 6s infinite ease-in-out 1s;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes portalPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Enhanced welcome card glow */
+.welcome-card {
+    box-shadow: 0 20px 80px rgba(0, 247, 255, 0.15), 0 0 0 1px rgba(0, 247, 255, 0.08) !important;
+}
+
+
+/* ──────────────────────────────────────
+   5. FLOATING AMBIENT PARTICLES ON PLANET
+──────────────────────────────────────── */
+
+.ambient-particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    animation: ambientFloat linear infinite;
+}
+
+@keyframes ambientFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20vh) scale(0.5);
+    }
+}
+
+
+/* ──────────────────────────────────────
+   6. ORBIT NODE PULSE RING (on hover)
+──────────────────────────────────────── */
+
+.orbit-node::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 247, 255, 0.5);
+    opacity: 0;
+    transition: none;
+    pointer-events: none;
+}
+
+.orbit-node:hover::before {
+    animation: nodePulseRing 0.6s ease-out forwards;
+}
+
+@keyframes nodePulseRing {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+
+/* ──────────────────────────────────────
+   7. PLANET CORE NEBULA GLOW ENHANCED
+──────────────────────────────────────── */
+
+.planet-atmosphere {
+    background: radial-gradient(
+        circle,
+        rgba(0, 247, 255, 0.18) 0%,
+        rgba(191, 0, 255, 0.08) 50%,
+        transparent 70%
+    ) !important;
+    animation: atmospherePulse 5s infinite ease-in-out !important;
+}
+
+@keyframes atmospherePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(0, 247, 255, 0.3), 0 0 80px rgba(191, 0, 255, 0.1);
+    }
+    33% {
+        transform: scale(1.08);
+        box-shadow: 0 0 60px rgba(0, 247, 255, 0.5), 0 0 100px rgba(191, 0, 255, 0.2);
+    }
+    66% {
+        transform: scale(0.96);
+        box-shadow: 0 0 30px rgba(255, 0, 123, 0.4), 0 0 70px rgba(255, 230, 0, 0.1);
+    }
+}
+
+
+/* ──────────────────────────────────────
+   8. GLASSMORPHIC SCROLL ON TIMELINE
+──────────────────────────────────────── */
+
+.timeline-card h2 {
+    font-size: 22px !important;
+    margin-bottom: 6px !important;
+    background: linear-gradient(45deg, #00f7ff, #ff007b, #ffe600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ──────────────────────────────────────
+   9. CUSTOM DATE INPUT STYLE
+──────────────────────────────────────── */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.5);
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ──────────────────────────────────────
+   10. HUD PANEL MICRO-SHIMMER
+──────────────────────────────────────── */
+
+.hud-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.hud-panel::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 80px;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+    transform: skewX(-20deg);
+    animation: hudShimmer 6s infinite;
+}
+
+@keyframes hudShimmer {
+    0% { left: -150%; }
+    100% { left: 200%; }
+}
+
+
+/* ──────────────────────────────────────
+   11. STAR GUIDE MODAL
+──────────────────────────────────────── */
+
+.star-guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.star-guide-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.star-guide-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(0, 247, 255, 0.2);
+}
+
+.guide-star-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+    filter: drop-shadow(0 0 6px rgba(255, 230, 0, 0.6));
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+.star-guide-item div b {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.star-guide-item div p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+    font-style: italic;
+}
+
+/* Completed item style (applied via JS) */
+.star-guide-item.done {
+    opacity: 0.5 !important;
+    text-decoration: line-through;
+}
+
+/* Gift node glow when almost unlocked */
+#giftNode.near-unlock {
+    opacity: 0.75 !important;
+    filter: grayscale(0.4) drop-shadow(0 0 15px rgba(255, 230, 0, 0.5)) !important;
+    pointer-events: auto !important;
+    animation: pulse 1.5s infinite ease-in-out !important;
+}
+
+/* Pulsing gift locked indicator */
+.gift-locked-pulse {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 16px;
+    height: 16px;
+    background: #ff007b;
+    border-radius: 50%;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 1s infinite;
+    z-index: 5;
+}
+
+/* ──────────────────────────────────────
+   12. REAL 3D PLANET ENGINE & SWITCHER HUD
+──────────────────────────────────────── */
+
+.hud-planet-switcher {
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    background: rgba(8, 4, 25, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 247, 255, 0.25);
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 247, 255, 0.15);
+    z-index: 150;
+    white-space: nowrap;
+}
+
+.switcher-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.planet-switch-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.planet-pill {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+}
+
+.planet-pill:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 247, 255, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 247, 255, 0.25);
+}
+
+.planet-pill.active {
+    background: linear-gradient(135deg, #00f7ff, #0080ff);
+    color: #fff;
+    border-color: transparent;
+    font-weight: 700;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 247, 255, 0.5), 0 0 10px rgba(0, 247, 255, 0.3);
+}
+
+/* Real Planet Canvas */
+#realPlanetCanvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background: transparent;
+    cursor: grab;
+    pointer-events: auto;
+    z-index: 5;
+    transition: filter 0.4s ease;
+}
+
+#realPlanetCanvas:active {
+    cursor: grabbing;
+}
+
+.planet-core-wrapper {
+    width: 200px !important;
+    height: 200px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.planet-atmosphere {
+    width: 240px !important;
+    height: 240px !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    transition: all 0.6s ease;
+}
+
+#planetCore {
+    width: 100% !important;
+    height: 100% !important;
+    background: none !important; /* Managed by 3D WebGL real planet canvas */
+    box-shadow: none !important;
+    animation: none !important;
+    position: relative;
+    overflow: visible;
+}
+
+/* 3D Planet Hint */
+.planet-drag-hint {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(0, 247, 255, 0.85);
+    background: rgba(0, 0, 0, 0.65);
+    padding: 3px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 247, 255, 0.25);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.planet-core-wrapper:hover .planet-drag-hint {
+    opacity: 1;
+}
+
+/* Shockwave ripple */
+.planet-shockwave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.6);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid var(--shockwave-color, #00f7ff);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 1;
+    animation: planetShockwaveExpand 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes planetShockwaveExpand {
+    0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; border-width: 4px; }
+    100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-width: 1px; }
+}
+
+@media (max-width: 768px) {
+    .hud-planet-switcher {
+        top: auto;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        max-width: 95vw;
+        overflow-x: auto;
+    }
+    .switcher-label {
+        display: none;
+    }
+    .planet-pill {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ──────────────────────────────────────
+   13. 3D BIOLUMINESCENT BUTTERFLIES
+──────────────────────────────────────── */
+
+.butterfly-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9990;
+    overflow: hidden;
+}
+
+.cosmic-butterfly {
+    position: absolute;
+    width: 32px;
+    height: 26px;
+    transform-style: preserve-3d;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: filter 0.25s ease;
+    filter: drop-shadow(0 0 10px var(--bf-glow, #00f7ff));
+    user-select: none;
+    will-change: transform;
+}
+
+.cosmic-butterfly:hover {
+    filter: drop-shadow(0 0 18px #fff) drop-shadow(0 0 25px var(--bf-glow, #00f7ff)) !important;
+}
+
+.bf-body {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 3.5px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 3px;
+    box-shadow: 0 0 8px #ffffff;
+    z-index: 3;
+}
+
+.bf-antennae {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 7px;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50% 50% 0 0;
+    z-index: 3;
+}
+
+.bf-wing {
+    position: absolute;
+    top: 0;
+    width: 18px;
+    height: 26px;
+    background: var(--bf-gradient, linear-gradient(135deg, #00f7ff, #0080ff));
+    opacity: 0.94;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.bf-wing::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    right: 3px;
+    bottom: 4px;
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+}
+
+.bf-wing-left {
+    right: 50%;
+    transform-origin: right center;
+    border-radius: 80% 20% 50% 70%;
+    animation: flapWingLeft var(--bf-speed, 0.16s) infinite alternate ease-in-out;
+}
+
+.bf-wing-right {
+    left: 50%;
+    transform-origin: left center;
+    border-radius: 20% 80% 70% 50%;
+    animation: flapWingRight var(--bf-speed, 0.16s) infinite alternate ease-in-out;
+}
+
+@keyframes flapWingLeft {
+    0% { transform: rotateY(0deg) rotateZ(5deg); }
+    100% { transform: rotateY(70deg) rotateZ(5deg); }
+}
+
+@keyframes flapWingRight {
+    0% { transform: rotateY(0deg) rotateZ(-5deg); }
+    100% { transform: rotateY(-70deg) rotateZ(-5deg); }
+}
+
+/* Stardust trail behind butterflies */
+.butterfly-stardust {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px var(--spark-color, #00f7ff);
+    pointer-events: none;
+    z-index: 11;
+    animation: stardustFade 0.85s ease-out forwards;
+}
+
+@keyframes stardustFade {
+    0% { opacity: 1; transform: scale(1.3); }
+    100% { opacity: 0; transform: scale(0.2) translateY(14px); }
+}
+
+/* Butterfly HUD Button */
+.hud-butterfly-btn {
+    position: relative;
+    padding: 8px 16px;
+    margin-left: 10px;
+    font-size: 13px;
+    background: linear-gradient(135deg, #00f7ff, #00ff9d) !important;
+    box-shadow: 0 4px 15px rgba(0, 247, 255, 0.35) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hud-butterfly-btn:hover {
+    box-shadow: 0 6px 25px rgba(0, 247, 255, 0.6) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+}
+
+.butterfly-counter-badge {
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ──────────────────────────────────────
+   14. COSMIC CONSTELLATION STUDIO
+──────────────────────────────────────── */
+
+.constellation-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.constellation-colors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.c-color-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.c-color-swatch:hover {
+    transform: scale(1.2);
+}
+
+.c-color-swatch.active {
+    border-color: #ffffff;
+    transform: scale(1.25);
+    box-shadow: 0 0 12px currentColor;
+}
+
+/* ──────────────────────────────────────
+   15. COSMIC FRIENDSHIP ORACLE
+──────────────────────────────────────── */
+
+.oracle-compass-dial {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px dashed rgba(191, 0, 255, 0.5);
+    box-shadow: 0 0 25px rgba(191, 0, 255, 0.25), inset 0 0 15px rgba(0, 247, 255, 0.15);
+}
+
+.oracle-compass-needle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 38px;
+    filter: drop-shadow(0 0 12px #ffe600);
+    pointer-events: none;
+    line-height: 1;
+}
+
+.rune {
+    position: absolute;
+    font-size: 14px;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 0 8px rgba(0, 247, 255, 0.8);
+}
+
+.r1 { top: 8%; left: 50%; }
+.r2 { top: 20%; left: 82%; }
+.r3 { top: 50%; left: 92%; }
+.r4 { top: 80%; left: 82%; }
+.r5 { top: 92%; left: 50%; }
+.r6 { top: 80%; left: 18%; }
+.r7 { top: 50%; left: 8%; }
+.r8 { top: 20%; left: 18%; }
+
+/* ──────────────────────────────────────
+   16. POLAROID STICKER DECORATOR STUDIO
+──────────────────────────────────────── */
+
+.sticker-btn {
+    transition: transform 0.2s, background 0.2s;
+}
+
+.sticker-btn:hover {
+    transform: scale(1.25) rotate(6deg);
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ──────────────────────────────────────
+   18. 3D HOLOGRAPHIC MEMORY PROJECTION
+──────────────────────────────────────── */
+
+.polaroid-card.hologram-mode {
+    border-color: #00f7ff !important;
+    background: rgba(0, 30, 60, 0.75) !important;
+    box-shadow: 0 0 30px rgba(0, 247, 255, 0.6), inset 0 0 20px rgba(0, 247, 255, 0.4) !important;
+    animation: holoFlicker 3s infinite ease-in-out;
+}
+
+.polaroid-card.hologram-mode img {
+    filter: saturate(1.8) contrast(1.2) hue-rotate(180deg) drop-shadow(0 0 10px #00f7ff) !important;
+    opacity: 0.9;
+}
+
+.polaroid-card.hologram-mode::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 247, 255, 0.15) 0px,
+        rgba(0, 247, 255, 0.15) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes holoFlicker {
+    0%, 100% { transform: translateY(0) rotate(-1deg); opacity: 0.95; }
+    50% { transform: translateY(-8px) rotate(1deg); opacity: 0.85; filter: drop-shadow(0 0 40px #00f7ff); }
+}
+
+
+.hud-cosmic-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.hud-soundscape-menu {
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.soundscape-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.soundscape-pill:hover,
+.soundscape-pill.active {
+    background: linear-gradient(135deg, #00f7ff, #0080ff);
+    color: #ffffff;
+    border-color: #00f7ff;
+    box-shadow: 0 0 10px rgba(0, 247, 255, 0.4);
+}
+
+/* ──────────────────────────────────────
+   19. GRAND CITADEL RIBBON & GRAND FEATURES
+──────────────────────────────────────── */
+
+.hud-grand-ribbon {
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(10, 4, 26, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.15);
+    z-index: 100;
+}
+
+.grand-ribbon-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.grand-ribbon-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.grand-ribbon-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.grand-ribbon-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.grand-ribbon-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.btn-supernova:hover {
+    background: linear-gradient(135deg, #ff007b, #ffe600);
+    border-color: #ff007b;
+    box-shadow: 0 4px 18px rgba(255, 0, 123, 0.5);
+}
+
+.btn-starship:hover {
+    background: linear-gradient(135deg, #00f7ff, #0080ff);
+    border-color: #00f7ff;
+    box-shadow: 0 4px 18px rgba(0, 247, 255, 0.5);
+}
+
+.btn-record:hover {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-color: #ffd700;
+    box-shadow: 0 4px 18px rgba(255, 215, 0, 0.5);
+}
+
+.btn-galaxy:hover {
+    background: linear-gradient(135deg, #bf00ff, #00f7ff);
+    border-color: #bf00ff;
+    box-shadow: 0 4px 18px rgba(191, 0, 255, 0.5);
+}
+
+.btn-citadel:hover {
+    background: linear-gradient(135deg, #ffd700, #ff007b);
+    border-color: #ffd700;
+    box-shadow: 0 4px 18px rgba(255, 215, 0, 0.5);
+}
+
+.ribbon-btn-icon {
+    font-size: 14px;
+}
+
+.ribbon-btn-label {
+    letter-spacing: 0.5px;
+}
+
+/* ──────────────────────────────────────
+   20. VOYAGER TURNTABLE & VINYL DISC
+──────────────────────────────────────── */
+
+.golden-disc {
+    transition: transform 0.5s ease;
+}
+
+.golden-disc.spinning {
+    animation: spinDisc 6s linear infinite;
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.turntable-needle {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 60px;
+    height: 80px;
+    pointer-events: none;
+    transform-origin: top right;
+    transform: rotate(-35deg);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 10;
+}
+
+.turntable-needle.playing {
+    transform: rotate(8deg);
+}
+
+.needle-arm {
+    width: 4px;
+    height: 70px;
+    background: linear-gradient(to bottom, #d4af37, #ffd700, #888);
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+
+.needle-head {
+    width: 10px;
+    height: 16px;
+    background: #ff007b;
+    border-radius: 2px;
+    position: absolute;
+    bottom: 0;
+    left: -3px;
+    box-shadow: 0 0 10px #ff007b;
+}
+
+/* ──────────────────────────────────────
+   21. HALL OF FAME CITADEL PEDESTALS
+──────────────────────────────────────── */
+
+.trophy-pedestal-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 12px 16px;
+    min-width: 140px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.trophy-pedestal-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 215, 0, 0.4);
+}
+
+.trophy-pedestal-card.active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 0, 123, 0.1));
+    border-color: #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+    transform: translateY(-6px) scale(1.05);
+}
+
+.trophy-emblem {
+    font-size: 32px;
+    margin-bottom: 4px;
+    transition: transform 0.3s ease;
+}
+
+.trophy-pedestal-card:hover .trophy-emblem {
+    transform: scale(1.2) rotate(6deg);
+}
+
+.trophy-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.trophy-card-tier {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.spotlight-trophy-icon {
+    animation: trophyFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes trophyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+    .hud-grand-ribbon {
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95vw;
+        overflow-x: auto;
+    }
+    .grand-ribbon-buttons {
+        flex-wrap: nowrap;
+    }
+    .grand-ribbon-btn {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+}
+
+

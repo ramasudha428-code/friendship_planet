@@ -1,0 +1,154 @@
+/* ==========================================
+            LOADING SCREEN
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Pacifico&display=swap');
+
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0e072b 0%, #050212 70%, #000000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+/* Solar system spinner */
+.loader-system {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 20px;
+}
+
+.loader-sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+    background: radial-gradient(circle, #fffb00 20%, #ff5100 80%);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #ff6a00, 0 0 60px rgba(255, 106, 0, 0.4);
+}
+
+.loader-orbit-1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    margin-top: -40px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: orbitClockwise 6s linear infinite;
+}
+
+.loader-planet-1 {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background: #00f7ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f7ff;
+}
+
+.loader-orbit-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: orbitCounterClockwise 10s linear infinite;
+}
+
+.loader-planet-2 {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    background: #ff007b;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff007b;
+}
+
+/* Title */
+.loading-title {
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #00f7ff, #ff00c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(0, 247, 255, 0.2);
+}
+
+/* Loading Text */
+.loading-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 10px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+/* Progress Bar container */
+.progress {
+    width: 300px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #00f7ff, #bf00ff, #ff007b);
+    box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+    transition: width 0.1s linear;
+}
+
+/* Percentage */
+.percent {
+    color: white;
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Constellation ambient stars */
+.ambient-star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+    animation: twinkle 4s infinite ease-in-out;
+}

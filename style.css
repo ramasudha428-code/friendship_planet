@@ -1,0 +1,1264 @@
+/* ====================================================
+                MAIN STYLESHEET: FRIENDSHIP PLANET
+=====================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    background: radial-gradient(circle at center, #0a0424 0%, #03010b 70%, #000000 100%);
+    user-select: none;
+}
+
+/* Background Nebula Particles */
+#spaceCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Custom Alert Banner */
+.custom-alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding: 14px 28px;
+    border-radius: 30px;
+    z-index: 10000;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.custom-alert.show {
+    transform: translateX(-50%) translateY(0);
+}
+.custom-alert-icon {
+    font-size: 20px;
+}
+
+/* ====================================================
+                WELCOME SCREEN
+=====================================================*/
+
+#welcome {
+    position: relative;
+    z-index: 10;
+    display: none;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.welcome-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    padding: 50px 40px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: zoom 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.welcome-card h1 {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #00f7ff, #ffe600, #ff00ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0,247,255,0.2);
+}
+
+.welcome-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+/* Typing box */
+.typing-container {
+    height: 50px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#typing {
+    font-family: 'Pacifico', cursive;
+    font-size: 22px;
+    color: #ff007b;
+    text-shadow: 0 0 10px rgba(255, 0, 123, 0.4);
+}
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 22px;
+    background-color: #ff007b;
+    margin-left: 5px;
+    animation: twinkle 1s infinite;
+}
+
+button.premium-btn {
+    background: linear-gradient(135deg, #ff007b 0%, #9000ff 100%);
+    border: none;
+    outline: none;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 36px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255, 0, 123, 0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    letter-spacing: 1px;
+}
+
+button.premium-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(255, 0, 123, 0.6), 0 0 15px rgba(144, 0, 255, 0.4);
+}
+
+button.premium-btn:active {
+    transform: translateY(1px);
+}
+
+/* ====================================================
+                PLANET WORKSPACE
+=====================================================*/
+
+#planet {
+    position: relative;
+    z-index: 10;
+    display: none;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HUD System */
+.hud-panel {
+    position: absolute;
+    z-index: 100;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* HUD Header (Score dashboard) */
+.hud-stars {
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.star-indicator-circle {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255, 230, 0, 0.3);
+    box-shadow: 0 0 10px rgba(255, 230, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.star-indicator-circle.active {
+    border-color: #ffe600;
+    box-shadow: 0 0 20px rgba(255, 230, 0, 0.6);
+}
+
+.star-indicator-circle span {
+    font-size: 24px;
+    animation: floating 3s infinite ease-in-out;
+}
+
+.hud-star-info h3 {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hud-star-info p {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+}
+
+#starCount {
+    color: #ffe600;
+    text-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+}
+
+/* Ambient title display */
+.hud-title {
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    border-color: rgba(0, 247, 255, 0.1);
+}
+.hud-title h1 {
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #00f7ff, #ff00c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hud-title p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Audio HUD display */
+.hud-audio {
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 320px;
+}
+
+.music-toggle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00f7ff, #0077ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 4px 15px rgba(0, 247, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.music-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 20px rgba(0, 247, 255, 0.5);
+}
+
+/* EQ animations */
+.eq-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    width: 30px;
+}
+.eq-bar {
+    width: 3px;
+    height: 3px;
+    background: #00f7ff;
+    border-radius: 3px;
+    transition: height 0.2s ease;
+}
+.eq-container.playing .eq-bar:nth-child(1) { animation: bounce 0.8s infinite alternate 0.1s; }
+.eq-container.playing .eq-bar:nth-child(2) { animation: bounce 0.5s infinite alternate 0.3s; }
+.eq-container.playing .eq-bar:nth-child(3) { animation: bounce 0.7s infinite alternate 0.2s; }
+.eq-container.playing .eq-bar:nth-child(4) { animation: bounce 0.6s infinite alternate 0.4s; }
+
+.audio-controls-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.audio-track-name {
+    font-size: 12px;
+    font-weight: 600;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.volume-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.volume-slider-container span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+}
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    outline: none;
+}
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #00f7ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00f7ff;
+}
+
+/* ====================================================
+            THE SYSTEM OF ORBITS
+=====================================================*/
+
+.orbit-system {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Central Planet Core */
+.planet-core-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    z-index: 20;
+    cursor: pointer;
+}
+
+.planet-atmosphere {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 247, 255, 0.15) 30%, transparent 70%);
+    box-shadow: 0 0 40px rgba(0, 247, 255, 0.3), 0 0 80px rgba(191, 0, 255, 0.1);
+    animation: pulse 4s infinite ease-in-out;
+}
+
+#planetCore {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: url('assets/images/planet.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset -20px -20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(0, 247, 255, 0.4);
+    animation: rotatePlanet 45s linear infinite;
+    transition: transform 0.4s ease;
+}
+
+.planet-core-wrapper:hover #planetCore {
+    transform: scale(1.05);
+    box-shadow: inset -20px -20px 40px rgba(0,0,0,0.6), 0 0 45px rgba(0, 247, 255, 0.7);
+}
+
+.planet-title-bubble {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Orbit Tracks & Nodes */
+.orbit-track {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Track 1: Inner Orbit (Tree, Moon) */
+.orbit-track-1 {
+    width: 360px;
+    height: 360px;
+    animation: orbitClockwise 30s linear infinite;
+}
+
+/* Track 2: Outer Orbit (Camera, House, Gift) */
+.orbit-track-2 {
+    width: 580px;
+    height: 580px;
+    animation: orbitCounterClockwise 45s linear infinite;
+}
+
+/* Track 3: Crew Outer Orbit (Crew members) */
+.orbit-track-3 {
+    width: 760px;
+    height: 760px;
+    animation: orbitClockwise 60s linear infinite;
+    z-index: 5;
+}
+
+/* Pause whole orbits on system container hover */
+.orbit-system:hover .orbit-track-1,
+.orbit-system:hover .orbit-track-2,
+.orbit-system:hover .orbit-track-3,
+.orbit-system:hover .orbit-node img,
+.orbit-system:hover .orbit-node .crew-avatar-wrapper {
+    animation-play-state: paused;
+}
+
+/* Astronaut Space Helmet style nodes */
+.space-helmet {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 3px solid #00f7ff;
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.4), inset 0 0 10px rgba(0, 247, 255, 0.3);
+    background: rgba(10, 4, 36, 0.7);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.crew-face {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.helmet-visor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 50%, rgba(0, 247, 255, 0.15) 100%);
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Upright counter-rotation for crew avatars */
+.orbit-track-3 .crew-avatar-wrapper {
+    animation: counterOrbit 60s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.node-crew-member {
+    z-index: 15;
+}
+
+.node-crew-member:hover .space-helmet {
+    transform: scale(1.2);
+    border-color: #ff00c8;
+    box-shadow: 0 0 20px rgba(255, 0, 200, 0.6), inset 0 0 12px rgba(255, 0, 200, 0.4);
+}
+
+.node-crew-member:hover .crew-face {
+    transform: scale(1.05);
+}
+
+/* Mini pilot avatar overlay */
+.pilot-avatar-node {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 50px;
+    height: 50px;
+    z-index: 30;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mini-helmet {
+    width: 50px !important;
+    height: 50px !important;
+    border-width: 2px !important;
+    border-color: #ffe600 !important;
+    box-shadow: 0 0 10px rgba(255, 230, 0, 0.4), inset 0 0 6px rgba(255, 230, 0, 0.2) !important;
+}
+
+.pilot-avatar-node:hover {
+    transform: scale(1.25) rotate(10deg);
+}
+
+.pilot-avatar-node:hover .mini-helmet {
+    border-color: #ff007b !important;
+    box-shadow: 0 0 15px rgba(255, 0, 123, 0.6), inset 0 0 8px rgba(255, 0, 123, 0.3) !important;
+}
+
+/* Orbit Nodes */
+.orbit-node {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    pointer-events: auto;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbit-node img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Counter rotate node contents to remain upright */
+.orbit-track-1 .orbit-node img {
+    animation: counterOrbit 30s linear infinite;
+}
+.orbit-track-2 .orbit-node img {
+    animation: counterOrbitCCW 45s linear infinite;
+}
+
+/* Placements inside Orbit 1 (Clockwise system: 360px diameter) */
+.node-tree {
+    top: 50%;
+    left: 0;
+    margin-top: -40px;
+    margin-left: -40px;
+}
+.node-moon {
+    top: 50%;
+    right: 0;
+    margin-top: -40px;
+    margin-right: -40px;
+}
+
+/* Placements inside Orbit 2 (Counter Clockwise system: 580px diameter) */
+.node-camera {
+    top: 0;
+    left: 50%;
+    margin-top: -40px;
+    margin-left: -40px;
+}
+.node-house {
+    bottom: 15%;
+    left: 10%;
+    margin-bottom: -40px;
+    margin-left: -40px;
+}
+.node-gift {
+    bottom: 15%;
+    right: 10%;
+    margin-bottom: -40px;
+    margin-right: -40px;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    filter: drop-shadow(0 0 18px rgba(255, 0, 123, 0.7)) !important;
+    animation: floating 3s infinite ease-in-out;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.node-gift.unlocked {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    filter: drop-shadow(0 0 25px rgba(255, 230, 0, 0.8)) !important;
+    animation: floating 2.5s infinite ease-in-out;
+}
+
+/* Orbit Nodes Hover Styling */
+.orbit-node:hover img {
+    transform: scale(1.3);
+}
+
+.orbit-node::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -25px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+.orbit-node:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Special gift tooltip */
+.node-gift::after {
+    content: "🎁 Open Grand Gift!";
+}
+.node-gift.unlocked::after {
+    content: "🎁 Open Grand Gift!";
+}
+
+/* ====================================================
+                GLASS MODAL POPUPS
+=====================================================*/
+
+.planet-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(4, 2, 14, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border-radius: 25px;
+    padding: 35px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    animation: zoom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+.modal-close:hover {
+    background: rgba(255, 0, 100, 0.2);
+    border-color: rgba(255, 0, 100, 0.4);
+    color: #ff0055;
+    transform: rotate(90deg);
+}
+
+.glass-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Memory Tree Popup details */
+.tree-illustration {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 15px auto 25px auto;
+}
+.tree-illustration img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.water-drop {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    margin-left: -10px;
+    width: 20px;
+    height: 20px;
+    background: #00f7ff;
+    border-radius: 0 50% 50% 50%;
+    transform: rotate(45deg);
+    opacity: 0;
+    pointer-events: none;
+}
+.water-drop.drip-active {
+    animation: drip 0.8s ease-in forwards;
+}
+
+.memory-bubble {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.memory-bubble p {
+    font-size: 16px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #eaeaea;
+}
+
+.card-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.mini-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    box-shadow: none;
+}
+.secondary-btn:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Wishing Moon Details */
+.moon-stars-bg {
+    position: relative;
+    padding: 20px 0;
+}
+.wish-textarea {
+    width: 100%;
+    height: 100px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0, 247, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    resize: none;
+    outline: none;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+.wish-textarea:focus {
+    border-color: #00f7ff;
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.25);
+}
+
+/* House Guestbook Details */
+.guestbook-board {
+    background: rgba(43, 29, 14, 0.6);
+    border: 8px solid #5a3d1b;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 220px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+}
+
+.guest-sticky {
+    background: #fffd82;
+    color: #333;
+    padding: 8px 12px;
+    font-size: 12px;
+    width: calc(50% - 5px);
+    box-shadow: 3px 3px 5px rgba(0,0,0,0.3);
+    transform: rotate(var(--rot));
+    position: relative;
+    border-radius: 2px;
+}
+.guest-sticky::before {
+    content: "📌";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+}
+.guest-sticky-msg {
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.3;
+}
+.guest-sticky-author {
+    text-align: right;
+    font-weight: 700;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.guest-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.guest-name-input {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+.guest-msg-input {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Secret Gift Popup Details */
+.unfolded-gift-card {
+    background: radial-gradient(circle, #2d0e3d 0%, #0c041f 100%);
+    border-color: rgba(255, 0, 171, 0.3) !important;
+    box-shadow: 0 20px 60px rgba(255, 0, 171, 0.4);
+}
+
+.gift-ribbon-deco {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px auto;
+    font-size: 50px;
+    animation: floating 2s infinite ease-in-out;
+}
+
+.gift-inner-card {
+    background: rgba(255,255,255,0.95);
+    color: #2b0e3d;
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #ff00ab;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    margin: 20px 0;
+}
+
+.gift-inner-card h3 {
+    font-family: 'Pacifico', cursive;
+    color: #ff00ab;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.gift-inner-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* ====================================================
+                CANVAS CELEBRATIONS
+=====================================================*/
+
+.heart-particle {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 3000;
+    user-select: none;
+    animation: hearts 3s ease-out forwards;
+}
+
+.shooting-star-canvas {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 15px 3px white, 0 0 25px #00f7ff;
+    pointer-events: none;
+    z-index: 5;
+    animation: shootingStar 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Floating custom star wish */
+.sky-wish-star {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, #fff 30%, #00f7ff 80%);
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00f7ff, 0 0 24px rgba(0, 247, 255, 0.4);
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.3s ease;
+    animation: twinkle 3s infinite ease-in-out;
+}
+.sky-wish-star:hover {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px #fff, 0 0 35px #00f7ff;
+}
+
+/* Fireworks Spark */
+.firework-spark {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3000;
+    box-shadow: 0 0 8px currentColor;
+    animation: firework 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* ====================================================
+                COSMIC CREW SYSTEM STYLES
+=====================================================*/
+
+.astronaut-profile-card {
+    background: radial-gradient(circle at top left, #1a0833 0%, #080315 100%) !important;
+    border-color: rgba(0, 247, 255, 0.2) !important;
+    box-shadow: 0 20px 50px rgba(0, 247, 255, 0.25) !important;
+}
+
+.large-helmet {
+    width: 140px !important;
+    height: 140px !important;
+    border-width: 4px !important;
+    border-color: #00f7ff !important;
+    box-shadow: 0 0 25px rgba(0, 247, 255, 0.5), inset 0 0 15px rgba(0, 247, 255, 0.3) !important;
+}
+
+.large-helmet img {
+    border-radius: 50%;
+}
+
+/* Tabs Inside Cosmic Crew Hub */
+.crew-tab.active-tab {
+    background: linear-gradient(135deg, #ff007b 0%, #9000ff 100%) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 15px rgba(255, 0, 123, 0.4) !important;
+}
+
+.crew-tab-content {
+    width: 100%;
+}
+
+.active-content {
+    display: block !important;
+}
+
+/* Crew Hub Manager UI */
+.crew-manager-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 15px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+.crew-manager-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 247, 255, 0.3);
+}
+
+.crew-manager-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00f7ff;
+}
+
+.crew-manager-info {
+    flex: 1;
+    text-align: left;
+}
+
+.crew-manager-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+}
+
+.crew-manager-info p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+.dismiss-crew-btn {
+    background: rgba(255, 0, 80, 0.15);
+    border: 1px solid rgba(255, 0, 80, 0.3);
+    color: #ff3b6b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dismiss-crew-btn:hover {
+    background: #ff0055;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+}
+
+/* File upload styling wrapper */
+.upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Memory Lane Uploader styling */
+.gallery-uploader {
+    margin-top: 20px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    padding: 12px;
+    border-radius: 25px;
+}
+
+.gallery-uploader-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+/* ====================================================
+                INTERACTIVE GIFT SURPRISE
+=====================================================*/
+
+.gift-wrapped-state {
+    cursor: pointer;
+    padding: 30px 10px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.gift-wrapped-state:hover {
+    transform: scale(1.03);
+}
+
+.gift-wrapped-state h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 20px;
+    background: linear-gradient(45deg, #ffe600, #ff007b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* 3D-like CSS Gift Box */
+.gift-box-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 30px auto;
+    transition: all 0.5s ease;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 130px;
+    height: 25px;
+    background: #ff007b;
+    border-radius: 4px;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box-body {
+    position: absolute;
+    top: 23px;
+    left: 0;
+    width: 120px;
+    height: 97px;
+    background: #bf00ff;
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+.gift-ribbon-vertical {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 100%;
+    background: #ffe600;
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 24px;
+    background: #ffe600;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    z-index: 6;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box-sparkles {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    color: #ffe600;
+    animation: floating 2s infinite ease-in-out;
+}
+
+/* Unwrapped State Collage Style */
+.gift-photos-collage {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    perspective: 1000px;
+}
+
+.collage-photo {
+    background: white;
+    padding: 8px 8px 20px 8px;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    width: 140px;
+    transition: all 0.3s ease;
+}
+
+.collage-photo img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+}
+
+.collage-caption {
+    font-family: 'Pacifico', cursive;
+    color: #333;
+    font-size: 11px;
+    margin-top: 8px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.photo-left {
+    transform: rotate(-8deg) translateZ(10px);
+}
+
+.photo-right {
+    transform: rotate(6deg) translateZ(20px);
+}
+
+.collage-photo:hover {
+    transform: scale(1.1) rotate(0deg) translateZ(30px);
+    z-index: 10;
+}

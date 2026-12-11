@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Friendship Planet</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/creative.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/gift.css">
+</head>
+<body>
+
+<!-- Space Background Canvas -->
+<canvas id="spaceCanvas"></canvas>
+
+<!-- Cosmic Butterflies Container -->
+<div id="butterflyContainer" class="butterfly-container"></div>
+
+<!-- Custom Toast Alert -->
+<div id="customAlert" class="custom-alert">
+    <span id="customAlertIcon" class="custom-alert-icon">⭐</span>
+    <span id="customAlertText">Star Collected!</span>
+</div>
+
+<!-- ==========================
+        Loading Screen
+=========================== -->
+<div id="loading">
+    <div class="loader-system">
+        <div class="loader-sun"></div>
+        <div class="loader-orbit-1">
+            <div class="loader-planet-1"></div>
+        </div>
+        <div class="loader-orbit-2">
+            <div class="loader-planet-2"></div>
+        </div>
+    </div>
+    <h1 class="loading-title">Friendship Planet</h1>
+    <p class="loading-text">Assembling cosmic memories...</p>
+    
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+    <h2 id="percent" class="percent">0%</h2>
+</div>
+
+<!-- ==========================
+        Welcome Screen
+=========================== -->
+<section id="welcome">
+    <div class="welcome-card">
+        <h1>Welcome Friends</h1>
+        <p class="welcome-subtitle">A magical friendship journey in the stars awaits...</p>
+        
+        <div class="typing-container">
+            <span id="typing"></span><span class="cursor"></span>
+        </div>
+
+        <!-- Interactive Cosmic Friendship Horoscope Pill -->
+        <div id="welcomeHoroscope" onclick="cycleHoroscope()" style="margin: 15px 0 20px 0; font-size: 12px; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.06); border: 1px solid rgba(0,247,255,0.3); padding: 8px 16px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(0,247,255,0.15);" title="Click for new celestial reading!">
+            🔮 <i>"Today's Alignment: 100% chance of unstoppable laughter & memories! (Click to re-roll)"</i>
+        </div>
+        
+        <button class="premium-btn" onclick="startPlanet()">
+            🚀 Enter Friendship Planet
+        </button>
+    </div>
+</section>
+
+<!-- ==========================
+        Friendship Planet Main HUD
+=========================== -->
+<section id="planet">
+    <!-- Stars HUD -->
+    <div class="hud-panel hud-stars">
+        <div id="starProgressCircle" class="star-indicator-circle">
+            <span>⭐</span>
+        </div>
+        <div class="hud-star-info">
+            <h3>Friendship Stars</h3>
+            <p><span id="starCount">0</span> / 4</p>
+        </div>
+        <button class="premium-btn mini-btn hud-crew-btn" onclick="openCrewHub()" style="padding: 8px 16px; margin-left: 10px; font-size: 13px;">
+            👨‍🚀 Crew
+        </button>
+        <button class="premium-btn mini-btn" id="gameHudBtn" onclick="openGameModal()" style="padding: 8px 16px; margin-left: 10px; font-size: 13px; background: linear-gradient(135deg,#ffe600,#ff007b); box-shadow: 0 4px 15px rgba(255,230,0,0.35);">
+            🎮 Play Game
+        </button>
+        <button class="premium-btn mini-btn" id="giftHudBtn" onclick="openGiftWorkshop()" style="position: relative; padding: 8px 16px; margin-left: 10px; font-size: 13px; background: linear-gradient(135deg,#bf00ff,#ff007b); box-shadow: 0 4px 15px rgba(191,0,255,0.35);">
+            🎁 Gifts <span id="hudGiftBadge" class="gift-badge" style="display:none; top:-6px; right:-6px; font-size:10px; min-width:18px; height:18px;">0</span>
+        </button>
+        <button class="premium-btn mini-btn hud-butterfly-btn" id="butterflyHudBtn" onclick="summonButterflySwarm()" title="Summon Cosmic Butterflies! (Hotkey: B)">
+            🦋 <span id="butterflyCountBadge" class="butterfly-counter-badge">4</span>
+        </button>
+        <button class="premium-btn mini-btn" onclick="triggerMeteorShower()" title="Summon Meteor Shower (Hotkey: S)" style="padding: 8px 14px; margin-left: 8px; font-size: 13px; background: linear-gradient(135deg,#ff007b,#ffe600); box-shadow: 0 4px 15px rgba(255,0,123,0.35);">
+            🌠 Meteors
+        </button>
+    </div>
+
+    <!-- Real Planet Switcher HUD -->
+    <div class="hud-panel hud-planet-switcher" id="planetSwitcherHUD">
+        <span class="switcher-label">🪐 Planet:</span>
+        <div class="planet-switch-pills">
+            <button class="planet-pill active" id="pill-earth" onclick="switchRealPlanet('earth')">🌍 Earth</button>
+            <button class="planet-pill" id="pill-mars" onclick="switchRealPlanet('mars')">🔴 Mars</button>
+            <button class="planet-pill" id="pill-saturn" onclick="switchRealPlanet('saturn')">🪐 Saturn</button>
+            <button class="planet-pill" id="pill-moon" onclick="switchRealPlanet('moon')">🌕 Moon</button>
+            <button class="planet-pill" id="pill-cosmic" onclick="switchRealPlanet('cosmic')">🌌 Friendship</button>
+            <button class="planet-pill" id="terraformHudBtn" onclick="openTerraformModal()" style="border-style:dashed; border-color:#00f7ff; color:#00f7ff;">🛠️ Terraform</button>
+        </div>
+    </div>
+
+    <!-- Title HUD -->
+    <div class="hud-panel hud-title">
+        <h1>Cosmic Bond</h1>
+        <p>Sector 7-BFF</p>
+        <div class="hud-cosmic-bar">
+            <button class="premium-btn mini-btn" id="timelineBtnHUD" onclick="openTimeline()" style="font-size:11px;padding:6px 12px;background:linear-gradient(135deg,#0080ff,#00f7ff);box-shadow:0 4px 15px rgba(0,247,255,0.3);">📅 Timeline</button>
+            <button class="premium-btn mini-btn" onclick="openConstellationStudio()" style="font-size:11px;padding:6px 12px;background:linear-gradient(135deg,#bf00ff,#00f7ff);box-shadow:0 4px 15px rgba(191,0,255,0.3);">✨ Constellations</button>
+            <button class="premium-btn mini-btn" onclick="openOracleModal()" style="font-size:11px;padding:6px 12px;background:linear-gradient(135deg,#ff007b,#bf00ff);box-shadow:0 4px 15px rgba(255,0,123,0.3);">🔮 Oracle</button>
+            <button class="premium-btn mini-btn" onclick="openShortcutsModal()" style="font-size:11px;padding:6px 10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);" title="Cosmic Keyboard Shortcuts (Hotkey: ?)">⌨️</button>
+        </div>
+    </div>
+
+    <!-- Central Planetary Orbit System -->
+    <div class="orbit-system">
+        <!-- Central Planet Core -->
+        <div class="planet-core-wrapper" onclick="triggerPlanetGlow()">
+            <div class="planet-drag-hint">🖐️ Drag to Rotate in 3D</div>
+            <div class="planet-atmosphere" id="planetAtmosphere"></div>
+            <div id="planetCore">
+                <canvas id="realPlanetCanvas" width="360" height="360"></canvas>
+            </div>
+            <div class="planet-title-bubble" id="planetTitleBubble">🌍 Planet Earth (Home World)</div>
+            
+            <!-- Pilot Avatar Overlay -->
+            <div id="pilotAvatarNode" class="pilot-avatar-node orbit-node" onclick="openPilotProfile(event)" data-label="You: Explorer (Pilot)">
+                <div class="space-helmet mini-helmet">
+                    <img id="pilotFaceImg" src="assets/photos/photo3.png" class="crew-face" alt="Pilot Face">
+                    <div class="helmet-visor"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orbit 1 (Inner Path) -->
+        <div class="orbit-track orbit-track-1">
+            <!-- Friendship Tree -->
+            <div id="treeNode" class="orbit-node node-tree" data-label="🌳 Friendship Tree" onclick="openTreeModal()">
+                <img src="assets/images/tree.png" alt="Friendship Tree">
+            </div>
+            <!-- Magical Moon -->
+            <div id="moonNode" class="orbit-node node-moon" data-label="🌙 Wishing Moon" onclick="openMoonModal()">
+                <img src="assets/images/moon.png" alt="Moon">
+            </div>
+        </div>
+
+        <!-- Orbit 2 (Outer Path) -->
+        <div class="orbit-track orbit-track-2">
+            <!-- Memory Camera -->
+            <div id="cameraNode" class="orbit-node node-camera" data-label="📷 Memory Camera" onclick="openGallery()">
+                <img src="assets/images/camera.png" alt="Camera">
+            </div>
+            <!-- Friendship House -->
+            <div id="houseNode" class="orbit-node node-house" data-label="🏡 Friendship House" onclick="openHouseModal()">
+                <img src="assets/images/house.png" alt="Friendship House">
+            </div>
+            <!-- Gift -->
+            <div id="giftNode" class="orbit-node node-gift" data-label="🎁 Secret Gift" onclick="openGiftModal()">
+                <img src="assets/images/gift.png" alt="Gift Box">
+            </div>
+        </div>
+
+        <!-- Orbit 3 (Outer Cosmic Crew Path) -->
+        <div id="crewOrbitTrack" class="orbit-track orbit-track-3">
+            <!-- Dynamically populated by crew.js -->
+        </div>
+    </div>
+
+    <!-- Music HUD -->
+    <div class="hud-panel hud-audio">
+        <button id="musicToggleBtn" class="music-toggle-btn" onclick="toggleMusic()">
+            ▶
+        </button>
+        <div class="audio-controls-group">
+            <div class="audio-track-name">🎵 Ambient Friendship Tune</div>
+            <div class="volume-slider-container">
+                <span>🔈</span>
+                <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)">
+                <span>🔊</span>
+            </div>
+            <div class="hud-soundscape-menu">
+                <button class="soundscape-pill active" onclick="switchSoundscape('mp3')">🎵 Song</button>
+                <button class="soundscape-pill" onclick="switchSoundscape('nebula')">🌌 Nebula</button>
+                <button class="soundscape-pill" onclick="switchSoundscape('chimes')">🌠 Chimes</button>
+                <button class="soundscape-pill" onclick="switchSoundscape('waves')">🌧️ Stardust</button>
+            </div>
+        </div>
+        <div id="eqVisualizer" class="eq-container">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+        </div>
+    </div>
+
+    <!-- Grand Features Ribbon (Bottom-Left) -->
+    <div class="hud-panel hud-grand-ribbon" id="hudGrandRibbon">
+        <div class="grand-ribbon-badge">✨ GRAND CITADEL</div>
+        <div class="grand-ribbon-buttons">
+            <button class="grand-ribbon-btn btn-supernova" onclick="triggerGrandSupernovaShow()" title="Launch 42s Supernova Fireworks Spectacle (Hotkey: F)">
+                <span class="ribbon-btn-icon">🎆</span>
+                <span class="ribbon-btn-label">Supernova</span>
+            </button>
+            <button class="grand-ribbon-btn btn-starship" onclick="startStarshipFlightMode()" title="Engage 3D Starship Flight Simulator (Shift to boost)">
+                <span class="ribbon-btn-icon">🚀</span>
+                <span class="ribbon-btn-label">Pilot Ship</span>
+            </button>
+            <button class="grand-ribbon-btn btn-record" onclick="openGoldenRecordModal()" title="Voyager Golden Record & Interstellar Capsule (Hotkey: R)">
+                <span class="ribbon-btn-icon">📀</span>
+                <span class="ribbon-btn-label">Golden Record</span>
+            </button>
+            <button class="grand-ribbon-btn btn-galaxy" onclick="openGalaxyMapModal()" title="Deep Galaxy Map & Sector Teleportation (Hotkey: Y)">
+                <span class="ribbon-btn-icon">🌌</span>
+                <span class="ribbon-btn-label">Galaxy Map</span>
+            </button>
+            <button class="grand-ribbon-btn btn-citadel" onclick="openHallOfFameModal()" title="Celestial Hall of Fame & Trophy Citadel (Hotkey: L)">
+                <span class="ribbon-btn-icon">🏆</span>
+                <span class="ribbon-btn-label">Hall of Fame</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================
+        MODAL: FRIENDSHIP TREE
+=========================== -->
+<div id="treeModal" class="planet-modal">
+    <div class="glass-card" style="max-width: 500px;">
+        <button class="modal-close" onclick="closeModal('treeModal')">×</button>
+        <h2>🌳 Friendship Tree</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size:13px; margin-bottom: 8px;">Water the tree with memories to help it evolve and bloom celestial fruits!</p>
+        
+        <!-- Tree Growth Level & Progress -->
+        <div class="tree-growth-panel" style="margin-bottom: 12px; background: rgba(255,255,255,0.05); padding: 8px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                <span id="treeLevelBadge" style="font-size: 12px; font-weight: 700; color: #00ff9d;">🌱 Level 1: Sprouting Bonsai</span>
+                <span style="font-size: 11px; color: rgba(255,255,255,0.5);">Growth Energy</span>
+            </div>
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden;">
+                <div id="treeProgressBar" style="width: 15%; height: 100%; background: linear-gradient(90deg, #00ff9d, #00f7ff); transition: width 0.5s ease;"></div>
+            </div>
+        </div>
+
+        <!-- Season / Mood Theme Pills -->
+        <div class="tree-theme-selector" style="display: flex; gap: 6px; justify-content: center; margin-bottom: 10px;">
+            <button class="planet-pill active" onclick="setTreeSeason('spring', this)">🌸 Spring</button>
+            <button class="planet-pill" onclick="setTreeSeason('autumn', this)">🍁 Autumn</button>
+            <button class="planet-pill" onclick="setTreeSeason('crystal', this)">❄️ Crystal</button>
+            <button class="planet-pill" onclick="setTreeSeason('nebula', this)">🌌 Nebula</button>
+        </div>
+
+        <div class="tree-illustration" style="position: relative;">
+            <div id="waterDrop" class="water-drop"></div>
+            <img src="assets/images/tree.png" alt="Tree" id="modalTreeImg" style="transition: all 0.4s ease;">
+
+            <!-- Collectible Friendship Fruits -->
+            <div id="treeFruitsContainer" class="tree-fruits-container" style="display: none; position: absolute; top: 35%; left: 50%; transform: translateX(-50%); gap: 20px; z-index: 10;">
+                <button class="tree-fruit-btn" onclick="harvestFruit('kindness')" title="🍎 Harvest Fruit of Kindness" style="background: none; border: none; font-size: 26px; cursor: pointer; filter: drop-shadow(0 0 10px #ff007b); animation: floatFruit 2s infinite ease-in-out;">🍎</button>
+                <button class="tree-fruit-btn" onclick="harvestFruit('joy')" title="🍊 Harvest Fruit of Joy" style="background: none; border: none; font-size: 26px; cursor: pointer; filter: drop-shadow(0 0 10px #ffe600); animation: floatFruit 2s infinite ease-in-out 0.4s;">🍊</button>
+                <button class="tree-fruit-btn" onclick="harvestFruit('laughter')" title="🍇 Harvest Fruit of Laughter" style="background: none; border: none; font-size: 26px; cursor: pointer; filter: drop-shadow(0 0 10px #bf00ff); animation: floatFruit 2s infinite ease-in-out 0.8s;">🍇</button>
+            </div>
+        </div>
+        
+        <div class="memory-bubble" style="margin: 10px 0;">
+            <p id="memoryText">Click 'Water Tree' or 'Cosmic Rain' to nurture memories...</p>
+        </div>
+        
+        <div class="card-actions" style="display: flex; gap: 8px; justify-content: center;">
+            <button class="premium-btn mini-btn" onclick="waterTree()">💧 Water Tree</button>
+            <button class="premium-btn mini-btn" onclick="triggerCosmicRain()" style="background: linear-gradient(135deg, #00f7ff, #0080ff);">🌧️ Cosmic Rain</button>
+            <button class="premium-btn mini-btn secondary-btn" onclick="closeModal('treeModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: RETRO GALLERY
+=========================== -->
+<div id="gallery" class="planet-modal">
+    <div class="gallery-container">
+        <button class="modal-close" onclick="closeGallery()">×</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+            <h2 class="gallery-title" style="margin:0;">📸 Memory Lane</h2>
+            <div style="display:flex; gap:6px;">
+                <button id="btnHologramToggle" class="planet-pill" onclick="toggleHologramMode()" style="font-size:11px; padding:4px 10px;">🔮 Hologram</button>
+                <button id="btnAutoplayToggle" class="planet-pill" onclick="toggleAutoplay()" style="font-size:11px; padding:4px 10px;">▶️ Autoplay</button>
+            </div>
+        </div>
+        
+        <div id="polaroidDeck" class="polaroid-deck">
+            <!-- Polaroids generated by gallery.js -->
+        </div>
+        
+        <div class="photo-dots" id="photoDots"></div>
+        
+        <div class="gallery-controls">
+            <button class="gallery-btn" onclick="previousPhoto()">⬅ Prev</button>
+            <button class="gallery-btn" onclick="nextPhoto()">Next ➡</button>
+            <button class="gallery-btn" onclick="openPolaroidDecorator()" style="background: linear-gradient(135deg, #ff007b, #bf00ff); border-color: #ff007b;">🎨 Decorate</button>
+            <button class="gallery-btn" onclick="downloadCurrentPolaroid()" title="Download Memory Polaroid as PNG">📥 Save</button>
+            <button class="gallery-btn gallery-close-btn" onclick="closeGallery()">Close</button>
+        </div>
+        
+        <!-- Custom Polaroid Upload Container -->
+        <div class="gallery-uploader">
+            <div class="gallery-uploader-row" style="display:flex; gap:8px; align-items:center;">
+                <input type="text" id="galleryCaptionInput" class="guest-name-input" placeholder="Write caption for this photo..." maxlength="50" style="font-size: 12px; height: 36px; padding: 5px 15px; border-radius: 20px; flex: 1;">
+                <select id="galleryMoodSelect" class="guest-name-input" style="height:36px; padding:0 10px; font-size:11px; border-radius:20px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">
+                    <option value="💖 Soulmates">💖 Soulmates</option>
+                    <option value="😂 Giggles">😂 Giggles</option>
+                    <option value="🎒 Adventure">🎒 Adventure</option>
+                    <option value="🌌 Starry">🌌 Starry</option>
+                    <option value="🍕 Feast">🍕 Feast</option>
+                </select>
+                <div class="upload-btn-wrapper">
+                    <button class="premium-btn mini-btn" style="font-size: 12px; padding: 8px 15px; height: 36px; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                        <span>📷</span> Upload
+                    </button>
+                    <input type="file" id="galleryPhotoFile" accept="image/*" onchange="uploadGalleryPhoto()">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: FRIENDSHIP HOUSE
+=========================== -->
+<div id="houseModal" class="planet-modal">
+    <div class="glass-card" style="max-width: 550px;">
+        <button class="modal-close" onclick="closeModal('houseModal')">×</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+            <h2 style="margin:0;">🏡 Friendship Guestbook</h2>
+            <button class="planet-pill" onclick="triggerChimneyHeartSmoke()" style="font-size:11px; padding:3px 10px;">💖 Smoke Puffs</button>
+        </div>
+        <p style="color: rgba(255,255,255,0.6); font-size:13px; margin-bottom: 12px;">Pin a custom sticky note & react with emojis to friends' messages!</p>
+        
+        <div id="guestbookBoard" class="guestbook-board">
+            <!-- Notes populated by house.js -->
+        </div>
+        
+        <!-- Sticky Note Customizer -->
+        <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0 6px 0; background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 14px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 10px; text-transform: uppercase; color: rgba(255,255,255,0.5);">Color:</span>
+                <button class="sticky-color-swatch active" onclick="selectStickyColor('#ffeaa7', this)" style="width:18px;height:18px;border-radius:50%;background:#ffeaa7;border:1px solid #fff;cursor:pointer;"></button>
+                <button class="sticky-color-swatch" onclick="selectStickyColor('#ffcccc', this)" style="width:18px;height:18px;border-radius:50%;background:#ffcccc;border:1px solid #fff;cursor:pointer;"></button>
+                <button class="sticky-color-swatch" onclick="selectStickyColor('#dff9fb', this)" style="width:18px;height:18px;border-radius:50%;background:#dff9fb;border:1px solid #fff;cursor:pointer;"></button>
+                <button class="sticky-color-swatch" onclick="selectStickyColor('#e8d7ff', this)" style="width:18px;height:18px;border-radius:50%;background:#e8d7ff;border:1px solid #fff;cursor:pointer;"></button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 10px; text-transform: uppercase; color: rgba(255,255,255,0.5);">Shape:</span>
+                <button class="planet-pill sticky-shape-btn active" onclick="selectStickyShape('square', this)" style="font-size:10px; padding:2px 8px;">🟨 Square</button>
+                <button class="planet-pill sticky-shape-btn" onclick="selectStickyShape('heart', this)" style="font-size:10px; padding:2px 8px;">💖 Heart</button>
+            </div>
+        </div>
+
+        <div class="guest-input-group">
+            <input type="text" id="guestNameInput" class="guest-name-input" placeholder="Your Name" maxlength="20">
+            <input type="text" id="guestMsgInput" class="guest-msg-input" placeholder="Your message of friendship..." maxlength="60">
+            <button class="premium-btn mini-btn" onclick="addStickyNote()">📌 Leave Note</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: WISHING MOON
+=========================== -->
+<div id="moonModal" class="planet-modal">
+    <div class="glass-card" style="max-width: 500px;">
+        <button class="modal-close" onclick="closeModal('moonModal')">×</button>
+        <h2>🌙 Wish Upon The Moon</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size:13px; margin-bottom: 12px;">Type a special wish for our friendship and release a glowing sky lantern into space!</p>
+
+        <!-- Moon Phase Selector -->
+        <div class="moon-phase-selector" style="display: flex; gap: 6px; justify-content: center; margin-bottom: 14px;">
+            <button class="planet-pill active" onclick="setMoonPhase(0, this)">🌕 Full</button>
+            <button class="planet-pill" onclick="setMoonPhase(1, this)">🌸 Pink</button>
+            <button class="planet-pill" onclick="setMoonPhase(2, this)">🌒 Crescent</button>
+            <button class="planet-pill" onclick="setMoonPhase(3, this)">🔮 Eclipse</button>
+        </div>
+
+        <!-- Moon Modal Tabs -->
+        <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+            <button id="btnMoonTabCast" class="planet-pill active" style="flex: 1;" onclick="switchMoonTab('cast')">✨ Cast Wish</button>
+            <button id="btnMoonTabArchive" class="planet-pill" style="flex: 1;" onclick="switchMoonTab('archive')">📜 Wish Archive</button>
+        </div>
+
+        <!-- TAB 1: Cast Wish -->
+        <div id="moonTabCast">
+            <div class="moon-stars-bg" style="margin-bottom: 14px;">
+                <textarea id="wishText" class="wish-textarea" placeholder="I wish that we always stay best friends and explore the universe together..." maxlength="150"></textarea>
+            </div>
+            
+            <div class="card-actions" style="display: flex; gap: 8px; justify-content: center;">
+                <button class="premium-btn mini-btn" onclick="castWish()" style="background: linear-gradient(135deg, #ffe600, #ff007b); box-shadow: 0 4px 15px rgba(255,230,0,0.4);">🏮 Send Sky Lantern</button>
+                <button class="premium-btn mini-btn secondary-btn" onclick="closeModal('moonModal')">Cancel</button>
+            </div>
+        </div>
+
+        <!-- TAB 2: Wishes Archive -->
+        <div id="moonTabArchive" style="display: none;">
+            <div id="moonWishesArchiveList" style="max-height: 220px; overflow-y: auto; text-align: left; padding-right: 5px; margin-bottom: 14px;">
+                <!-- Populated dynamically -->
+            </div>
+            <button class="premium-btn mini-btn secondary-btn" onclick="closeModal('moonModal')" style="width: 100%;">Close Archive</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: GIFT WORKSHOP & VAULT
+=========================== -->
+<div id="giftWorkshopModal" class="planet-modal">
+    <div class="glass-card gift-workshop-card">
+        <button class="modal-close" onclick="closeModal('giftWorkshopModal')">×</button>
+        
+        <!-- Tab Bar -->
+        <div class="gift-tab-bar">
+            <button class="gift-tab active" onclick="switchGiftTab('create')" data-tab="create">🎨 Create Gift</button>
+            <button class="gift-tab" onclick="switchGiftTab('vault')" data-tab="vault">📦 Gift Vault <span id="vaultBadge" class="vault-badge" style="display:none;">0</span></button>
+        </div>
+
+        <!-- TAB: Create Gift -->
+        <div id="giftTabCreate" class="gift-tab-content active-content">
+            <div class="gift-create-section">
+                <!-- Gift Type Selector -->
+                <label class="gift-form-label">Choose Gift Type</label>
+                <div class="gift-type-selector">
+                    <div class="gift-type-card selected" onclick="selectGiftType('letter')" data-type="letter">
+                        <span class="gift-type-icon">💌</span>
+                        <span class="gift-type-label">Love Letter</span>
+                    </div>
+                    <div class="gift-type-card" onclick="selectGiftType('playlist')" data-type="playlist">
+                        <span class="gift-type-icon">🎵</span>
+                        <span class="gift-type-label">Playlist</span>
+                    </div>
+                    <div class="gift-type-card" onclick="selectGiftType('certificate')" data-type="certificate">
+                        <span class="gift-type-icon">🏆</span>
+                        <span class="gift-type-label">Certificate</span>
+                    </div>
+                    <div class="gift-type-card" onclick="selectGiftType('photo-album')" data-type="photo-album">
+                        <span class="gift-type-icon">📸</span>
+                        <span class="gift-type-label">Photo Album</span>
+                    </div>
+                    <div class="gift-type-card" onclick="selectGiftType('treasure-map')" data-type="treasure-map">
+                        <span class="gift-type-icon">🗺️</span>
+                        <span class="gift-type-label">Treasure Map</span>
+                    </div>
+                    <div class="gift-type-card" onclick="selectGiftType('time-capsule')" data-type="time-capsule">
+                        <span class="gift-type-icon">⏳</span>
+                        <span class="gift-type-label">Time Capsule</span>
+                    </div>
+                </div>
+
+                <!-- Sender & Message -->
+                <label class="gift-form-label" style="margin-top:16px;">From</label>
+                <input type="text" id="giftSenderInput" class="guest-name-input" placeholder="Your name..." maxlength="20" style="width:100%;">
+                
+                <label class="gift-form-label" style="margin-top:10px;">To</label>
+                <input type="text" id="giftRecipientInput" class="guest-name-input" placeholder="Friend's name..." maxlength="20" style="width:100%;">
+                
+                <label class="gift-form-label" style="margin-top:10px;">Message</label>
+                <textarea id="giftMessageInput" class="wish-textarea" placeholder="Write something beautiful from the heart..." maxlength="300" style="height:80px;margin-bottom:0;"></textarea>
+
+                <!-- Wrap Customizer -->
+                <label class="gift-form-label" style="margin-top:16px;">🎨 Wrapping Paper</label>
+                <div class="wrap-pattern-grid" id="wrapPatternGrid">
+                    <div class="wrap-pattern-swatch selected" data-pattern="cosmic-purple" onclick="selectWrapPattern('cosmic-purple')" style="background:linear-gradient(135deg,#2d0e3d,#bf00ff);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="nebula-pink" onclick="selectWrapPattern('nebula-pink')" style="background:linear-gradient(135deg,#ff007b,#ff69b4);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="starfield" onclick="selectWrapPattern('starfield')" style="background:linear-gradient(135deg,#0a0424,#1a1a4e);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="aurora-green" onclick="selectWrapPattern('aurora-green')" style="background:linear-gradient(135deg,#00ff9d,#00b36b);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="sunset-gold" onclick="selectWrapPattern('sunset-gold')" style="background:linear-gradient(135deg,#ffe600,#ff6b00);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="midnight-blue" onclick="selectWrapPattern('midnight-blue')" style="background:linear-gradient(135deg,#001f3f,#0074D9);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="rainbow-swirl" onclick="selectWrapPattern('rainbow-swirl')" style="background:conic-gradient(#ff007b,#ffe600,#00ff9d,#00f7ff,#bf00ff,#ff007b);"></div>
+                    <div class="wrap-pattern-swatch" data-pattern="holographic" onclick="selectWrapPattern('holographic')" style="background:linear-gradient(135deg,#00f7ff,#ff007b,#ffe600,#bf00ff);"></div>
+                </div>
+
+                <label class="gift-form-label" style="margin-top:12px;">🎀 Ribbon Color</label>
+                <div class="ribbon-color-picker" id="ribbonColorPicker">
+                    <div class="ribbon-swatch selected" data-color="#ffe600" onclick="selectRibbonColor('#ffe600')" style="background:#ffe600;"></div>
+                    <div class="ribbon-swatch" data-color="#ff007b" onclick="selectRibbonColor('#ff007b')" style="background:#ff007b;"></div>
+                    <div class="ribbon-swatch" data-color="#00f7ff" onclick="selectRibbonColor('#00f7ff')" style="background:#00f7ff;"></div>
+                    <div class="ribbon-swatch" data-color="#bf00ff" onclick="selectRibbonColor('#bf00ff')" style="background:#bf00ff;"></div>
+                    <div class="ribbon-swatch" data-color="#00ff9d" onclick="selectRibbonColor('#00ff9d')" style="background:#00ff9d;"></div>
+                    <div class="ribbon-swatch" data-color="#ff6b00" onclick="selectRibbonColor('#ff6b00')" style="background:#ff6b00;"></div>
+                    <div class="ribbon-swatch" data-color="#ffffff" onclick="selectRibbonColor('#ffffff')" style="background:#ffffff;"></div>
+                    <div class="ribbon-swatch" data-color="#ff69b4" onclick="selectRibbonColor('#ff69b4')" style="background:#ff69b4;"></div>
+                </div>
+
+                <!-- Gift Preview -->
+                <div class="gift-preview-3d" id="giftPreview3D">
+                    <div class="preview-gift-box" id="previewGiftBox">
+                        <div class="preview-lid" id="previewLid"></div>
+                        <div class="preview-body" id="previewBody">
+                            <div class="preview-ribbon-v" id="previewRibbonV"></div>
+                            <div class="preview-ribbon-h" id="previewRibbonH"></div>
+                        </div>
+                        <div class="preview-bow" id="previewBow">🎀</div>
+                    </div>
+                </div>
+
+                <button class="premium-btn" onclick="createGift()" style="width:100%;margin-top:16px;">
+                    🚀 Send Gift to the Stars!
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB: Gift Vault -->
+        <div id="giftTabVault" class="gift-tab-content" style="display:none;">
+            <div id="giftVaultGrid" class="gift-vault-grid">
+                <!-- Dynamically populated -->
+            </div>
+            <div id="giftVaultEmpty" class="gift-vault-empty" style="display:none;">
+                <div class="vault-empty-icon">🎁</div>
+                <p>No gifts yet! Create one to get started.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: GRAND UNWRAP EXPERIENCE
+=========================== -->
+<div id="grandUnwrapModal" class="planet-modal grand-unwrap-stage">
+    <button class="modal-close" onclick="closeGrandUnwrap()" style="position:fixed;top:20px;right:20px;z-index:6000;">×</button>
+    
+    <!-- Stage 1: The Grand Gift Box -->
+    <div id="unwrapStage1" class="unwrap-stage unwrap-stage-1" style="flex-direction: column; align-items: center;">
+        <!-- Gift Carousel Controls -->
+        <div class="gift-carousel-controls" id="stage1CarouselControls">
+            <button class="carousel-arrow-btn" onclick="prevCarouselGift()">◀</button>
+            <div class="carousel-gift-indicator" id="stage1GiftIndicator">🎁 1 of 6: Cosmic Letter</div>
+            <button class="carousel-arrow-btn" onclick="nextCarouselGift()">▶</button>
+        </div>
+        <div class="gift-selector-bar" id="stage1PillsBar">
+            <!-- Injected by JS -->
+        </div>
+
+        <div class="unwrap-particles-ring" id="unwrapParticlesRing"></div>
+        <div class="grand-gift-box" id="grandGiftBox" onclick="triggerGrandUnwrap()" style="cursor: pointer;">
+            <div class="grand-gift-lid" id="grandGiftLid"></div>
+            <div class="grand-gift-body" id="grandGiftBody"></div>
+            <div class="grand-gift-ribbon v-ribbon" id="grandRibbonV"></div>
+            <div class="grand-gift-ribbon h-ribbon" id="grandRibbonH"></div>
+            <div class="grand-gift-bow" id="grandGiftBow">🎀</div>
+        </div>
+        <h3 class="unwrap-prompt" id="unwrapPromptText">✨ Tap the gift to unwrap! ✨</h3>
+    </div>
+
+    <!-- Stage 2: The Reveal -->
+    <div id="unwrapStage2" class="unwrap-stage unwrap-stage-2" style="display:none; flex-direction:column; align-items:center;">
+        <!-- Universal Gift Switcher Bar -->
+        <div class="gift-selector-bar" id="stage2PillsBar">
+            <!-- Injected by JS -->
+        </div>
+
+        <div class="reveal-glow"></div>
+        <div class="reveal-content" id="revealContent">
+            <!-- Gift content rendered here by JS -->
+        </div>
+
+        <div style="margin-top:20px; z-index:10; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="premium-btn mini-btn" onclick="nextRevealedGift()" style="font-size:13px; padding:10px 22px; background:linear-gradient(135deg,#ffe600,#ff007b); box-shadow:0 4px 20px rgba(255,230,0,0.4);">
+                🎁 View Next Gift ▶
+            </button>
+            <button class="premium-btn mini-btn" onclick="reUnwrapCurrentGift()" style="font-size:13px; padding:10px 22px; background:linear-gradient(135deg,#00f7ff,#bf00ff); box-shadow:0 4px 20px rgba(0,247,255,0.4);">
+                ✨ Re-Unwrap in 3D 🎆
+            </button>
+            <button class="premium-btn mini-btn secondary-btn" onclick="closeGrandUnwrap()" style="font-size:13px; padding:10px 22px;">
+                🌌 Back to Planet
+            </button>
+        </div>
+    </div>
+
+    <!-- Stage 3: Celebration -->
+    <div id="unwrapStage3" class="unwrap-stage unwrap-stage-3" style="display:none;">
+        <div id="confettiContainer" class="confetti-container"></div>
+        <div class="celebration-card glass-card" id="celebrationCard">
+            <h2>🎉 Gift Opened!</h2>
+            <div id="celebrationContent">
+                <!-- Final gift content + thank you -->
+            </div>
+            <button class="premium-btn" onclick="closeGrandUnwrap()" style="margin-top:20px;width:100%;">
+                💫 Celebrate & Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: COSMIC CREW HUB
+=========================== -->
+<div id="crewHubModal" class="planet-modal">
+    <div class="glass-card crew-hub-card" style="max-width: 500px;">
+        <button class="modal-close" onclick="closeModal('crewHubModal')">×</button>
+        <h2>👨‍🚀 Cosmic Crew Hub</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size:13px; margin-bottom: 15px;">Summon your best friends to orbit your Friendship Planet together!</p>
+        
+        <!-- Tabs inside Hub -->
+        <div class="crew-tabs" style="display: flex; gap: 10px; margin-bottom: 20px; width: 100%;">
+            <button id="tabManageBtn" class="crew-tab active-tab" onclick="switchCrewTab('manage')" style="flex: 1; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Manage Crew</button>
+            <button id="tabSummonBtn" class="crew-tab" onclick="switchCrewTab('summon')" style="flex: 1; padding: 10px; background: transparent; border: 1px solid transparent; border-radius: 12px; color: rgba(255,255,255,0.6); font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Summon Member</button>
+        </div>
+        
+        <!-- Tab 1: Manage Crew -->
+        <div id="tabManage" class="crew-tab-content active-content">
+            <div id="hubCrewList" class="hub-crew-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto; margin-bottom: 10px; padding-right: 5px;">
+                <!-- Managed Crew dynamically populated -->
+            </div>
+        </div>
+        
+        <!-- Tab 2: Summon Member -->
+        <div id="tabSummon" class="crew-tab-content" style="display: none;">
+            <div class="summon-form-group" style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
+                <div>
+                    <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Friend's Name</label>
+                    <input type="text" id="crewNameInput" class="guest-name-input" placeholder="e.g. Alex" maxlength="15" style="width: 100%; margin-top: 4px;">
+                </div>
+                <div>
+                    <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Space Role</label>
+                    <select id="crewRoleSelect" class="guest-name-input" style="width: 100%; margin-top: 4px; background: rgba(0,0,0,0.5); color: white; border: 1px solid rgba(255,255,255,0.15); height: 38px; border-radius: 20px; padding: 0 15px; outline: none; cursor: pointer;">
+                        <option value="Captain">👨‍✈️ Captain</option>
+                        <option value="Navigator">🧭 Navigator</option>
+                        <option value="Science Officer">🔬 Science Officer</option>
+                        <option value="Engineer">🔧 Engineer</option>
+                        <option value="Cosmic Explorer">💫 Cosmic Explorer</option>
+                        <option value="Alien Companion">👽 Alien Companion</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Friendship Status Message</label>
+                    <input type="text" id="crewMsgInput" class="guest-msg-input" placeholder="e.g. Best friends forever! ❤️" maxlength="60" style="width: 100%; margin-top: 4px;">
+                </div>
+                <div>
+                    <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); display: block; margin-bottom: 4px;">Avatar Image</label>
+                    <div class="upload-btn-wrapper" style="position: relative; overflow: hidden; display: inline-block;">
+                        <button class="premium-btn mini-btn" style="font-size: 13px; padding: 8px 20px; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.3); box-shadow: none;">Select Friend Photo</button>
+                        <input type="file" id="crewAvatarFile" accept="image/*" style="font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer;">
+                    </div>
+                </div>
+                <button class="premium-btn mini-btn" style="margin-top: 10px; width: 100%;" onclick="addCrewMember()">🚀 Launch into Orbit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: CREW PROFILE CARD
+=========================== -->
+<div id="crewProfileModal" class="planet-modal">
+    <div class="glass-card astronaut-profile-card">
+        <button class="modal-close" onclick="closeModal('crewProfileModal')">×</button>
+        
+        <div class="astronaut-profile-header" style="margin-bottom: 15px; display: flex; justify-content: center;">
+            <div class="space-helmet large-helmet">
+                <img id="profileModalAvatar" src="assets/photos/photo1.png" class="crew-face" alt="Astronaut">
+                <div class="helmet-visor"></div>
+            </div>
+        </div>
+        
+        <h2 id="profileModalName" style="font-size: 26px; margin-bottom: 4px;">Alex</h2>
+        <div id="profileModalRole" class="astronaut-role-label" style="font-size: 13px; font-weight: 700; color: #00f7ff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">🚀 Captain</div>
+        
+        <!-- Visor tint switcher -->
+        <div style="display: flex; gap: 6px; justify-content: center; margin-bottom: 12px;">
+            <span style="font-size: 10px; text-transform: uppercase; color: rgba(255,255,255,0.5); align-self: center;">Visor:</span>
+            <button class="planet-pill active" onclick="setVisorColor('gold')" style="font-size:10px; padding:2px 8px;">🌟 Gold</button>
+            <button class="planet-pill" onclick="setVisorColor('rainbow')" style="font-size:10px; padding:2px 8px;">🌈 Rainbow</button>
+            <button class="planet-pill" onclick="setVisorColor('cyan')" style="font-size:10px; padding:2px 8px;">💎 Cyan</button>
+        </div>
+
+        <div class="memory-bubble" style="margin: 10px 0 15px 0;">
+            <p id="profileModalMsg" style="color: #fff; font-size: 15px; line-height: 1.5; font-style: italic;">"Co-piloting our cosmic friendship since day one!"</p>
+        </div>
+        
+        <div style="display: flex; gap: 8px; justify-content: center;">
+            <button class="premium-btn mini-btn" onclick="launchCrewSpaceWalk()" style="background: linear-gradient(135deg, #00f7ff, #00ff9d); box-shadow: 0 4px 15px rgba(0,247,255,0.4);">🚀 Space-Walk</button>
+            <button class="premium-btn mini-btn secondary-btn" onclick="closeModal('crewProfileModal')">✨ Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: PILOT SETUP
+=========================== -->
+<div id="pilotSetupModal" class="planet-modal">
+    <div class="glass-card" style="max-width: 450px;">
+        <button class="modal-close" onclick="closeModal('pilotSetupModal')">×</button>
+        <h2>👨‍🚀 Pilot Customizer (You)</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size:13px; margin-bottom: 20px;">Upload your own photo and set your pilot identity on Friendship Planet!</p>
+        
+        <div class="summon-form-group" style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
+            <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Your Name</label>
+                <input type="text" id="pilotNameInput" class="guest-name-input" placeholder="e.g. Explorer" maxlength="15" style="width: 100%; margin-top: 4px;">
+            </div>
+            <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Space Title</label>
+                <select id="pilotRoleSelect" class="guest-name-input" style="width: 100%; margin-top: 4px; background: rgba(0,0,0,0.5); color: white; border: 1px solid rgba(255,255,255,0.15); height: 38px; border-radius: 20px; padding: 0 15px; outline: none; cursor: pointer;">
+                    <option value="Pilot">👨‍✈️ Pilot</option>
+                    <option value="Commander">👑 Commander</option>
+                    <option value="Navigator">🧭 Navigator</option>
+                    <option value="Cosmic Explorer">💫 Cosmic Explorer</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5);">Your Status Message</label>
+                <input type="text" id="pilotMsgInput" class="guest-msg-input" placeholder="e.g. Navigating deep space!" maxlength="60" style="width: 100%; margin-top: 4px;">
+            </div>
+            <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); display: block; margin-bottom: 4px;">Your Pilot Photo</label>
+                <div class="upload-btn-wrapper" style="position: relative; overflow: hidden; display: inline-block;">
+                    <button class="premium-btn mini-btn" style="font-size: 13px; padding: 8px 20px; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.3); box-shadow: none;">Select Pilot Photo</button>
+                    <input type="file" id="pilotAvatarFile" accept="image/*" style="font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer;">
+                </div>
+            </div>
+            <button class="premium-btn mini-btn" style="margin-top: 10px; width: 100%;" onclick="updatePilotProfile()">✨ Update Identity</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: STAR GUIDE
+=========================== -->
+<div id="starGuideModal" class="planet-modal">
+    <div class="glass-card" style="max-width:440px;">
+        <button class="modal-close" onclick="closeModal('starGuideModal')">×</button>
+        <h2>🔐 Gift is Locked!</h2>
+        <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-bottom:20px;">Collect <b style="color:#ffe600;">4 Friendship Stars</b> to unlock the secret gift. Here's how:</p>
+        <div class="star-guide-list">
+            <div class="star-guide-item" id="guide-tree">
+                <span class="guide-star-icon">⭐</span>
+                <div>
+                    <b>🌳 Water the Friendship Tree</b>
+                    <p>Open the Tree &amp; click "Water Tree"</p>
+                </div>
+            </div>
+            <div class="star-guide-item" id="guide-camera">
+                <span class="guide-star-icon">⭐</span>
+                <div>
+                    <b>📷 View the Memory Camera</b>
+                    <p>Open the Camera to browse photos</p>
+                </div>
+            </div>
+            <div class="star-guide-item" id="guide-house">
+                <span class="guide-star-icon">⭐</span>
+                <div>
+                    <b>🏡 Sign the Friendship House</b>
+                    <p>Open the House &amp; leave a note</p>
+                </div>
+            </div>
+            <div class="star-guide-item" id="guide-moon">
+                <span class="guide-star-icon">⭐</span>
+                <div>
+                    <b>🌙 Cast a Wish on the Moon</b>
+                    <p>Open Moon &amp; send a wish to the sky</p>
+                </div>
+            </div>
+        </div>
+        <p id="starGuideProgress" style="color:#00f7ff;font-weight:700;font-size:14px;margin-top:16px;">You have 0 / 4 stars</p>
+        <button class="premium-btn mini-btn" onclick="closeModal('starGuideModal')" style="margin-top:12px;width:100%">🚀 Got it!</button>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: VOYAGER GOLDEN RECORD
+=========================== -->
+<div id="goldenRecordModal" class="planet-modal">
+    <div class="glass-card golden-record-card" style="max-width: 780px; width: 95vw;">
+        <button class="modal-close" onclick="closeGoldenRecordModal()">×</button>
+        <div class="golden-record-header" style="text-align:center; margin-bottom:16px;">
+            <h2 style="font-size: 24px; background: linear-gradient(45deg, #ffd700, #ff8c00, #00f7ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom:4px;">
+                📀 Voyager Golden Record & Time Capsule
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px;">Interstellar Friendship Archive beamed into deep cosmos • Sector 7-BFF</p>
+        </div>
+
+        <div class="golden-record-body" style="display: flex; gap: 24px; align-items: center; justify-content: space-around; flex-wrap: wrap;">
+            <!-- Left: 3D Turntable & Grooves -->
+            <div class="turntable-container" style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+                <div class="turntable-deck" style="position: relative; width: 280px; height: 280px; background: radial-gradient(circle, #2b1d03, #110b01); border: 4px solid #ffd700; border-radius: 50%; box-shadow: 0 0 35px rgba(255,215,0,0.35), inset 0 0 20px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <canvas id="plaqueCanvas" width="270" height="270" class="golden-disc" style="border-radius: 50%; cursor: pointer;" onclick="toggleGoldenRecordPlay()"></canvas>
+                    <div class="turntable-needle" id="turntableNeedle">
+                        <div class="needle-arm"></div>
+                        <div class="needle-head"></div>
+                    </div>
+                </div>
+                <div class="turntable-controls" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                    <button id="recordPlayBtn" class="premium-btn mini-btn" onclick="toggleGoldenRecordPlay()" style="background: linear-gradient(135deg, #ffd700, #ff8c00); box-shadow: 0 4px 15px rgba(255,215,0,0.4);">
+                        ▶️ Play Interstellar Sounds
+                    </button>
+                    <button class="premium-btn mini-btn secondary-btn" onclick="downloadVoyagerPlaque()" style="border-color: #ffd700; color: #ffd700;">
+                        📜 Export Gold Plaque PNG
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Cosmic Time Capsule -->
+            <div class="capsule-vault-container" style="flex: 1; min-width: 280px; max-width: 380px;">
+                <!-- Sealing Form -->
+                <div id="capsuleFormSection">
+                    <h3 style="color:#ffd700; font-size:16px; margin-bottom:6px;">🔒 Seal an Interstellar Message</h3>
+                    <p style="font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:12px;">This pledge will be encoded into cosmic archives and locked for future discovery.</p>
+                    <div class="summon-form-group" style="display:flex; flex-direction:column; gap:8px; text-align:left;">
+                        <div>
+                            <label style="font-size:11px; text-transform:uppercase; color:rgba(255,255,255,0.5);">Recipient Friend</label>
+                            <input type="text" id="capsuleFriendName" class="guest-name-input" placeholder="e.g. Dearest Friend" maxlength="25" style="width:100%; margin-top:3px;">
+                        </div>
+                        <div>
+                            <label style="font-size:11px; text-transform:uppercase; color:rgba(255,255,255,0.5);">Friendship Pledge or Secret</label>
+                            <textarea id="capsulePledgeText" class="wish-textarea" placeholder="Write something you want you both to remember across space and time..." style="height:70px; margin-top:3px; resize:none;"></textarea>
+                        </div>
+                        <div>
+                            <label style="font-size:11px; text-transform:uppercase; color:rgba(255,255,255,0.5);">Archive Lock Period</label>
+                            <select id="capsuleYearsSelect" class="guest-name-input" style="width:100%; margin-top:3px; background:rgba(0,0,0,0.6); color:white; border:1px solid rgba(255,215,0,0.3); height:34px; border-radius:15px; padding:0 12px; cursor:pointer;">
+                                <option value="1">⏳ 1 Year from Today</option>
+                                <option value="2">⏳ 2 Years from Today</option>
+                                <option value="5">⏳ 5 Years from Today</option>
+                                <option value="10">⏳ 10 Years (Decade Capsule)</option>
+                                <option value="100">🔒 100 Years (Eternal Starlight)</option>
+                            </select>
+                        </div>
+                        <button id="sealCapsuleBtn" class="premium-btn mini-btn" onclick="sealTimeCapsule()" style="background:linear-gradient(135deg, #ffd700, #ff007b); margin-top:6px; box-shadow:0 4px 15px rgba(255,215,0,0.35);">
+                            🚀 Seal &amp; Beam into Deep Space
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sealed Capsule Vault Card -->
+                <div id="sealedCapsuleDisplay" style="display:none; text-align:center;">
+                    <div style="font-size:38px; margin-bottom:6px;">🔒</div>
+                    <h3 id="capsuleLockStatus" style="font-size:15px; color:#ffd700; margin-bottom:4px;">SEALED ARCHIVE</h3>
+                    <div style="font-size:14px; font-weight:700; color:#00f7ff; margin-bottom:8px;" id="capsuleDisplayFriend">Best Friend</div>
+                    <div class="capsule-sealed-bubble" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,215,0,0.3); border-radius:12px; padding:12px; margin-bottom:10px;">
+                        <p id="capsuleDisplayPledge" style="font-style:italic; font-size:13px; color:#ffffff; line-height:1.4;">"Message..."</p>
+                    </div>
+                    <div style="font-size:11px; color:rgba(255,255,255,0.5); line-height:1.5;">
+                        <span id="capsuleDisplaySealed"></span><br>
+                        <span id="capsuleDisplayUnlock" style="color:#00ff9d; font-weight:600;"></span>
+                    </div>
+                    <button class="premium-btn mini-btn secondary-btn" onclick="resetTimeCapsule()" style="margin-top:12px; font-size:11px; padding:6px 14px;">
+                        ✏️ Forge New Capsule
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: GALAXY MAP & SECTORS
+=========================== -->
+<div id="galaxyMapModal" class="planet-modal">
+    <div class="glass-card galaxy-map-card" style="max-width: 820px; width: 95vw; padding: 20px;">
+        <button class="modal-close" onclick="closeGalaxyMapModal()">×</button>
+        <div style="text-align: center; margin-bottom: 12px;">
+            <h2 style="font-size: 24px; background: linear-gradient(45deg, #00f7ff, #bf00ff, #ffe600); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                🌌 Deep Galaxy Friendship Map
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px;">
+                Explore interstellar friend sectors across the cosmic web • Click any sector to inspect &amp; warp
+            </p>
+        </div>
+
+        <div class="galaxy-canvas-wrapper" style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,247,255,0.2); box-shadow: 0 0 30px rgba(0,0,0,0.7);">
+            <canvas id="galaxyMapCanvas" width="760" height="420" style="display: block; width: 100%;"></canvas>
+            <div style="position: absolute; top: 12px; left: 14px; font-size: 11px; font-family: monospace; color: rgba(0,247,255,0.8); pointer-events: none;">
+                RADAR: MILKY WAY AMICITIA BRANCH • SCANNING
+            </div>
+        </div>
+
+        <!-- Sector Details HUD Card -->
+        <div class="galaxy-sector-hud" style="margin-top: 14px; background: rgba(12, 5, 30, 0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 250px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span id="galaxySectorCode" style="font-size: 11px; font-family: monospace; background: rgba(0,247,255,0.15); color: #00f7ff; padding: 2px 8px; border-radius: 6px; font-weight: 700;">SEC-0-BFF</span>
+                    <h3 id="galaxySectorName" style="font-size: 18px; color: #ffffff; margin: 0;">Alpha Amicitia</h3>
+                    <span id="galaxySectorDist" style="font-size: 11px; color: rgba(255,255,255,0.5);">0 LY</span>
+                </div>
+                <p id="galaxySectorDesc" style="font-size: 12px; color: rgba(255,255,255,0.7); margin: 6px 0 4px 0; line-height: 1.4;">The primordial birthplace star where your paths first converged.</p>
+                <div id="galaxySectorQuote" style="font-size: 11px; font-style: italic; color: #ffe600;">“True friendship is one mind in two celestial bodies.”</div>
+            </div>
+            <button id="galaxyWarpBtn" class="premium-btn mini-btn" onclick="warpToSelectedSector()" style="font-size: 13px; padding: 10px 22px; white-space: nowrap;">
+                🚀 Warp Jump to Sector
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        MODAL: HALL OF FAME & TROPHY CITADEL
+=========================== -->
+<div id="hallOfFameModal" class="planet-modal">
+    <div class="glass-card citadel-card" style="max-width: 860px; width: 95vw; padding: 24px;">
+        <button class="modal-close" onclick="closeHallOfFameModal()">×</button>
+        <div style="text-align: center; margin-bottom: 16px;">
+            <h2 style="font-size: 26px; background: linear-gradient(45deg, #ffd700, #ff007b, #00f7ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                🏆 Celestial Hall of Fame &amp; Citadel
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px;">
+                Immortalizing legendary friendship bonds across the cosmos with eternal trophies
+            </p>
+        </div>
+
+        <!-- Trophy Selectors -->
+        <div id="trophyPedestalsContainer" class="trophy-pedestals-container" style="display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap;">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Spotlight Stage -->
+        <div class="trophy-spotlight-stage" style="position: relative; background: radial-gradient(circle at 50% 30%, rgba(255,215,0,0.12), rgba(0,0,0,0.6)); border: 1px solid rgba(255,215,0,0.3); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 18px;">
+            <div id="spotlightPodiumGlow" class="spotlight-podium-glow"></div>
+            <div id="spotlightTrophyIcon" class="spotlight-trophy-icon" style="font-size: 64px; filter: drop-shadow(0 0 20px #ffd700); margin-bottom: 6px;">🏆</div>
+            <h3 id="spotlightTrophyName" style="font-size: 22px; color: #ffffff; margin-bottom: 2px;">The Eternal Bond Chalice</h3>
+            <div id="spotlightTrophyTier" style="font-size: 12px; font-weight: 700; color: #ffd700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px;">Celestial Grand Tier</div>
+            <div id="spotlightTrophyTag" style="font-size: 13px; color: #00f7ff; font-weight: 600; margin-bottom: 8px;">Best Friend Forever • Sector Champion</div>
+            <p id="spotlightTrophyDesc" style="font-size: 13px; color: rgba(255,255,255,0.75); max-width: 580px; margin: 0 auto 14px auto; line-height: 1.4;">
+                Awarded to the friend whose loyalty is unwavering, whose presence makes the universe brighter.
+            </p>
+            
+            <!-- Inscription Base Plate -->
+            <div class="trophy-base-plate" style="display: inline-block; background: linear-gradient(135deg, #2b1f02, #150f02); border: 2px solid #ffd700; border-radius: 8px; padding: 8px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.8), inset 0 0 8px rgba(255,215,0,0.3);">
+                <div id="trophyPlateText" style="font-family: monospace; font-size: 12px; color: #ffe600; letter-spacing: 1px;">
+                    ★ INSCRIBED TO MY BEST FRIEND ★
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Engraving & Actions Bar -->
+        <div class="citadel-engrave-bar" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; flex: 1; min-width: 280px;">
+                <input type="text" id="engraveNameInput" class="guest-name-input" placeholder="Friend's Name (e.g. Alex)" maxlength="20" oninput="updateLiveEngraving()" style="flex: 1;">
+                <input type="text" id="engraveTitleInput" class="guest-name-input" placeholder="Honorary Title (e.g. Master of Laughter)" maxlength="30" oninput="updateLiveEngraving()" style="flex: 1.2;">
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button id="inductBtn" class="premium-btn mini-btn" onclick="inductIntoHallOfFame()" style="background: linear-gradient(135deg, #ffd700, #ff007b); box-shadow: 0 4px 15px rgba(255,215,0,0.35);">
+                    🌟 Induct Friend
+                </button>
+                <button class="premium-btn mini-btn" onclick="downloadFriendshipDiploma()" style="background: linear-gradient(135deg, #00f7ff, #0080ff); box-shadow: 0 4px 15px rgba(0,247,255,0.35);">
+                    📜 Download Diploma
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================
+        AUDIO SOURCES
+=========================== -->
+<audio id="friendshipMusic" loop>
+    <source src="assets/music/friendship.mp3" type="audio/mpeg">
+</audio>
+<audio id="clickSfx">
+    <source src="assets/music/click.mp3" type="audio/mpeg">
+</audio>
+<audio id="fireworkSfx">
+    <source src="assets/music/firework.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ==========================
+      JAVASCRIPT FILES
+=========================== -->
+<script src="js/loading.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/music.js"></script>
+<script src="js/moon.js"></script>
+<script src="js/gift.js"></script>
+<script src="js/fireworks.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/house.js"></script>
+<script src="js/crew.js"></script>
+<script src="js/game.js"></script>
+<script src="js/realplanet.js"></script>
+<script src="js/creative.js"></script>
+<script src="js/synth_audio.js"></script>
+<script src="js/butterflies.js"></script>
+<script src="js/shooting_stars.js"></script>
+<script src="js/constellations.js"></script>
+<script src="js/oracle.js"></script>
+<script src="js/terraform.js"></script>
+<script src="js/decorator.js"></script>
+<script src="js/shortcuts.js"></script>
+<script src="js/grand_supernova.js"></script>
+<script src="js/starship_flight.js"></script>
+<script src="js/golden_record.js"></script>
+<script src="js/galaxy_map.js"></script>
+<script src="js/hall_of_fame.js"></script>
+
+</body>
+</html>
