@@ -1,38 +1,29 @@
-﻿🌍 Friendship Planet
-Friendship Planet is an interactive, space-themed friendship
-experience built with HTML, CSS, and JavaScript. It welcomes visitors
-into a virtual planet where they can explore friendship-themed
-activities, collect stars, view memories, play a game, and interact with
-creative cosmic features.
-
-🔗 GitHub Repository:
-https://github.com/ramasudha428-code/friendship_planet
-✨ Features
-- Animated loading and welcome screens -- introduces the
-  Friendship Planet experience.
-- Interactive space environment -- includes a canvas-based
-  background and cosmic visual effects.
-- Friendship star collection -- tracks collected stars and
-  displays progress.
-- Crew hub -- provides a dedicated friendship crew area.
-- Mini-game -- includes an interactive game section.
-- Gift workshop -- provides a space for friendship gifts.
-- Photo gallery -- displays friendship memories.
-- Cosmic effects -- includes butterflies, constellations, shooting
-  stars, and fireworks.
-- Music and sound effects -- includes audio assets and JavaScript
-  audio controls.
-- Responsive styling -- includes CSS designed for different screen
-  sizes.
-🛠️ Technologies Used
-- HTML5 -- page structure
-- CSS3 -- styling, layouts, animations, and responsive design
-- JavaScript -- interactions, navigation, game logic, effects, and
-  audio controls
-📁 Project Structure
+# 🌍 Friendship Planet
+### 🚀 A Magical Universe of Friendship, Memories & Fun!
+Friendship Planet is an interactive, space-themed website designed to celebrate friendship. Explore a virtual planet filled with cosmic animations, friendship memories, mini-games, gifts, music, and exciting interactive experiences.
+## ✨ Features
+- 🌌 **Interactive Space Environment** – Explore a beautiful cosmic background.
+- ⭐ **Friendship Stars** – Collect stars and track your progress.
+- 👨‍🚀 **Crew Hub** – Explore the friendship crew section.
+- 🎮 **Interactive Games** – Enjoy friendship-themed games.
+- 🎁 **Gift Workshop** – Explore creative friendship gifts.
+- 📸 **Memory Gallery** – View special friendship memories.
+- 🦋 **Cosmic Butterflies** – Enjoy animated butterflies.
+- 🎆 **Fireworks Effects** – Experience beautiful visual effects.
+- 🎵 **Background Music** – Enjoy music and sound effects.
+- 📱 **Responsive Design** – Supports different screen sizes.
+## 🛠️ Technologies Used
+| Technology | Purpose |
+|:---|:---|
+| HTML5 | Website structure |
+| CSS3 | Styling, animations and responsive design |
+| JavaScript | Interactivity and functionality |
+## 📂 Project Structure
 FriendshipPlanet/
+│
 ├── index.html
 ├── style.css
+│
 ├── css/
 │   ├── animations.css
 │   ├── creative.css
@@ -41,6 +32,7 @@ FriendshipPlanet/
 │   ├── gift.css
 │   ├── loading.css
 │   └── responsive.css
+│
 ├── js/
 │   ├── butterflies.js
 │   ├── constellations.js
@@ -70,32 +62,49 @@ FriendshipPlanet/
 │   ├── terraform.js
 │   ├── tree.js
 │   └── typing.js
+│
 └── assets/
     ├── images/
     ├── music/
     ├── photos/
     └── videos/
-🚀 Run the Project Locally
-This is a front-end project. No package installation or build command is
-specified in the project files.
-1. Download or clone the repository:
-   git clone https://github.com/ramasudha428-code/friendship_planet.git
-2. Open the project folder:
-   cd friendship_planet
-3. Open index.html in a web browser.
-You can also open the folder in Visual Studio Code and use the Live
-Server extension to preview the site.
-🌐 Deployment
-The project can be hosted as a static website using a static hosting
-service. Configure the site's publish/root directory to the folder
-containing index.html. Follow the hosting provider's instructions for
-connecting the GitHub repository.
-🎯 Purpose
-Friendship Planet is designed as a fun, interactive digital space to
-celebrate friendship through cosmic visuals, activities, music, and
-shared memories.
-👩‍💻 Author
-Y. Ramasudha
-📄 License
-No license is specified in this repository yet. Add a license file if
-you want to define permissions for reuse and distribution.
+```
+
+---
+
+## 🚀 How to Run the Project
+
+**Step 1:** Clone the repository.
+
+```bash
+git clone https://github.com/ramasudha428-code/friendship_planet.git
+```
+
+**Step 2:** Open the project folder.
+
+```bash
+cd friendship_planet
+```
+**Step 3:** Open `index.html` in your browser.
+
+You can also use the Live Server extension in Visual Studio Code.
+## 🎯 Project Objective
+
+The main objective of Friendship Planet is to create a fun and interactive digital experience where friends can explore memories, enjoy games, collect stars, and celebrate their friendship through a beautiful cosmic environment.
+## 👩‍💻 Author
+
+**Y. Ramasudha**
+
+GitHub: [@ramasudha428-code](https://github.com/ramasudha428-code)
+
+---
+
+## 🔗 Project Repository
+
+[Friendship Planet – GitHub Repository](https://github.com/ramasudha428-code/friendship_planet)
+
+---
+
+⭐ If you like this project, don't forget to give it a star on GitHub!
+
+**Made with ❤️ and Friendship**
